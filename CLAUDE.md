@@ -16,6 +16,7 @@ Read this first in every session. It is short on purpose: details live in the fi
 | `docs/DESIGN.md` | Full design vision up to Town Hall 10 (Portuguese, long) | Only when adding new levels or systems; search it, don't read it whole |
 | `BACKLOG.md` | Open feedback and ideas, in priority order | At the start of every round |
 | `CHANGELOG.md` | What each version changed | When releasing |
+| `docs/PHASE2.md` | Pointer to the Phase 2 (Godot) design document, plan and decisions | Whenever the work is about the Godot version |
 
 ## Repository layout
 - `index.html`, `sw.js`, `manifest.webmanifest`, `icon-*.png` — the **published** game (GitHub Pages serves the repo root). Never edit these by hand; `tools/release.sh` writes them.

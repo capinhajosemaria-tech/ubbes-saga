@@ -22,6 +22,9 @@ Finished items are removed from this file; what each version changed is in `CHAN
 - Economy and walls — Preserver jam only + Smokehouse at TH1 (dried fish merged), one-worker buildings, bigger storage at one price, 1-tile watchtower in the palisade, E1/E2/E5–E7 (Beta 0.21.0).
 - B. Open economy and balance — no limit on ordinary buildings (+30% per copy), source yield by collector level, population by mood + hall's reach, silver sinks, `steady` bot (Beta 0.22.0; table in `tools/balance/round_b.md`).
 
+## Phase 2 — Godot version (2026-12-07)
+The next big step is the 3D Godot rebuild; see `docs/PHASE2.md` for where its design and plan live. Its rounds follow the implementation plan (M0–M8), not this list. The browser-beta items below stay for reference; pick from them only if José wants more beta work.
+
 ## 1. Core redesign (decided with José, 2026-11-11)
 Goal: fewer systems, each one counts more; decisions matter, but the player stays free to build his own way and can always progress (maybe more slowly). City building and resources first; the lineage matters later, when resources are less of a worry.
 Order: Round 1 (done, 0.14.0) → 1C (done, 0.15.0) → 1D + 1E (done, 0.19.0) → Round B (done, 0.22.0) → **1H** → 1I → 1F → 1G → 1K (1J done, 0.20.0) (1K's place not decided yet — ask José). Balance fixes 1 items E1 (Smokehouse) and A2 (Bakery) are replaced by Round 1; re-check the rest after it.

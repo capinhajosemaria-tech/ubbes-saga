@@ -6,7 +6,7 @@ extends Node3D
 
 @export var min_distance := 10.0
 @export var max_distance := 170.0
-@export var bounds := 180.0
+@export var bounds := 225.0
 ## Pan speed as a share of the zoom distance per second, so it feels the same at any zoom.
 @export var pan_speed := 0.9
 @export var rotate_speed := 1.6
@@ -15,6 +15,8 @@ extends Node3D
 @export var smoothing := 10.0
 
 var camera: Camera3D
+## Ground height under a point (x, z); set by main so the camera follows hills. Optional.
+var ground_height: Callable
 
 var _target_pos := Vector3.ZERO
 var _yaw := deg_to_rad(35.0)
@@ -64,6 +66,8 @@ func _process(delta: float) -> void:
 	var turn := Input.get_axis("cam_rotate_left", "cam_rotate_right")
 	_target_yaw += turn * rotate_speed * delta
 
+	if ground_height.is_valid():
+		_target_pos.y = maxf(float(ground_height.call(_target_pos.x, _target_pos.z)), 0.0)
 	var t := 1.0 - exp(-delta * smoothing)
 	position = position.lerp(_target_pos, t)
 	_yaw = lerpf(_yaw, _target_yaw, t)
@@ -77,3 +81,25 @@ func _apply() -> void:
 	var pitch := deg_to_rad(lerpf(near_pitch_deg, far_pitch_deg, k))
 	camera.position = Vector3(0.0, sin(pitch) * _distance, cos(pitch) * _distance)
 	camera.rotation = Vector3(-pitch, 0.0, 0.0)
+	# Never dip into a hill behind the target.
+	if ground_height.is_valid() and is_inside_tree():
+		var cp := camera.global_position
+		var floor_y := float(ground_height.call(cp.x, cp.z)) + 3.0
+		if cp.y < floor_y:
+			camera.global_position.y = floor_y
+
+
+## Distance from the camera to the point it looks at.
+func distance() -> float:
+	return _distance
+
+
+## Jump to look at a point (used by the benchmark).
+func look_at_point(p: Vector3, dist: float, yaw_deg: float) -> void:
+	_target_pos = p
+	position = p
+	_target_distance = clampf(dist, min_distance, max_distance)
+	_distance = _target_distance
+	_target_yaw = deg_to_rad(yaw_deg)
+	_yaw = _target_yaw
+	_apply()

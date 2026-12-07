@@ -5,7 +5,7 @@ config_version=5
 [application]
 
 config/name="Ubbe's Saga"
-config/version="Alpha 2.0.0"
+config/version="Alpha 2.1.0"
 config/description="A Viking village builder: Ubbe's line, Kaldstrand, hard winters."
 run/main_scene="res://main.tscn"
 config/features=PackedStringArray("4.7", "Forward Plus")
@@ -25,3 +25,38 @@ window/stretch/aspect="expand"
 lights_and_shadows/directional_shadow/size=8192
 lights_and_shadows/directional_shadow/soft_shadow_filter_quality=4
 anti_aliasing/quality/msaa_3d=2
+
+[shader_globals]
+
+snow_amount={
+"type": "float",
+"value": 0.0
+}
+ice_amount={
+"type": "float",
+"value": 0.0
+}
+leaf_amount={
+"type": "float",
+"value": 1.0
+}
+wind_strength={
+"type": "float",
+"value": 0.35
+}
+build_grid={
+"type": "float",
+"value": 0.0
+}
+grass_tint={
+"type": "color",
+"value": Color(0.42, 0.56, 0.26, 1)
+}
+leaf_tint={
+"type": "color",
+"value": Color(0.55, 0.72, 0.3, 1)
+}
+mist_color={
+"type": "color",
+"value": Color(0.66, 0.72, 0.8, 1)
+}

@@ -1,0 +1,103 @@
+{
+	"_about": "Forest, berry bushes and game on the map. Generated from the seed, so a save only needs what changed.",
+	"seed": 1066,
+	"forest": {
+		"spacing_m": 3.5,
+		"blobs": [
+			[
+				-150,
+				-40,
+				90,
+				0.95
+			],
+			[
+				-190,
+				60,
+				65,
+				0.85
+			],
+			[
+				135,
+				20,
+				80,
+				0.9
+			],
+			[
+				180,
+				-45,
+				70,
+				0.95
+			],
+			[
+				85,
+				-135,
+				75,
+				0.9
+			],
+			[
+				-110,
+				115,
+				45,
+				0.7
+			],
+			[
+				205,
+				105,
+				55,
+				0.8
+			],
+			[
+				20,
+				-150,
+				55,
+				0.8
+			],
+			[
+				-200,
+				-150,
+				60,
+				0.9
+			],
+			[
+				220,
+				-150,
+				60,
+				0.9
+			],
+			[
+				-60,
+				-150,
+				45,
+				0.7
+			]
+		],
+		"foothill_density": 0.9,
+		"noise_frequency": 0.025,
+		"clearing_radius_m": 55,
+		"river_clear_m": 5,
+		"birch_share": 0.22,
+		"wood_per_tree": 40,
+		"tree_line_m": 42
+	},
+	"berries": {
+		"clumps": 26,
+		"bushes_per_clump": [
+			4,
+			8
+		],
+		"clump_radius_m": 6,
+		"berries_per_bush": 15,
+		"ripe_from_season": "Summer",
+		"ripe_from_day": 6,
+		"ripe_until_season": "Autumn"
+	},
+	"game": {
+		"herds": 6,
+		"herd_size": [
+			3,
+			6
+		],
+		"roam_radius_m": 45,
+		"speed_m_per_hour": 7
+	}
+}

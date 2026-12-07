@@ -1,0 +1,144 @@
+{
+	"_about": "Kaldstrand, the fixed hand-made map. Metres; north is -z, east is +x, the village centre is (0, 0).",
+	"seed": 866,
+	"size_m": 640,
+	"cell_m": 2,
+	"build_half_m": 220,
+	"max_build_slope_m": 0.8,
+	"sea_level": 0.0,
+	"land_height_m": 2.5,
+	"village_flat_radius_m": 70,
+	"hills": {
+		"amplitude_m": 6.5,
+		"frequency": 0.0065,
+		"detail_m": 0.35,
+		"blobs": [
+			[
+				-150,
+				30,
+				60,
+				10
+			],
+			[
+				150,
+				70,
+				55,
+				8
+			],
+			[
+				110,
+				-150,
+				55,
+				14
+			],
+			[
+				-175,
+				-70,
+				45,
+				9
+			],
+			[
+				60,
+				95,
+				35,
+				4
+			]
+		]
+	},
+	"mountains": {
+		"start_z": -90,
+		"full_z": -235,
+		"height_m": 95,
+		"ridge_frequency": 0.012,
+		"valley_width_m": 38,
+		"rock_from_m": 26
+	},
+	"coast": {
+		"z": 145,
+		"wobble_m": 26,
+		"beach_m": 16,
+		"sea_depth_m": -8
+	},
+	"rivers": [
+		{
+			"name": "Kald",
+			"width_m": 11,
+			"depth_m": 1.8,
+			"points": [
+				[
+					-80,
+					-330
+				],
+				[
+					-75,
+					-250
+				],
+				[
+					-58,
+					-170
+				],
+				[
+					-48,
+					-100
+				],
+				[
+					-40,
+					-45
+				],
+				[
+					-52,
+					20
+				],
+				[
+					-44,
+					90
+				],
+				[
+					-28,
+					150
+				],
+				[
+					-20,
+					230
+				]
+			],
+			"meander_m": 9
+		},
+		{
+			"name": "Eastbeck",
+			"width_m": 6,
+			"depth_m": 1.2,
+			"points": [
+				[
+					335,
+					-125
+				],
+				[
+					260,
+					-110
+				],
+				[
+					190,
+					-92
+				],
+				[
+					120,
+					-85
+				],
+				[
+					55,
+					-78
+				],
+				[
+					-5,
+					-66
+				],
+				[
+					-42,
+					-58
+				]
+			],
+			"meander_m": 6
+		}
+	]
+}

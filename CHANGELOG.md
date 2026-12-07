@@ -2,6 +2,15 @@
 
 Browser beta: `Beta 0.MINOR.PATCH` (frozen at 0.22). Godot game (Phase 2): `Alpha 2.<milestone>.<round>`, downloads on GitHub Releases.
 
+## Alpha 2.1.0
+- **Kaldstrand, the real map (milestone M1, round 1):** 640 × 640 m with mountains to the north (snow on the peaks all year), the sea to the south with a beach, gentle hills, and two rivers — the Kald from the mountains to the sea west of the village, and the Eastbeck joining it from the east. Mist drifts over the edge of the map.
+- **Forest and wildlife:** several thousand spruce and birch trees in woods and on the foothills, berry bushes at the forest edges (red berries from mid-summer to autumn) and six herds of deer that roam and graze.
+- **Seasons and light:** a day and night take 3 game days; the sun is high in summer and low in winter, with warm sunsets and blue moonlit nights. Spring is fresh green, autumn golden with birches losing their leaves; in winter snow covers the land and the rivers freeze, then everything thaws in spring.
+- **Weather:** clear, fog, snow and blizzard, rolled each day by season and shown next to the time.
+- **Build grid test (B):** move the mouse to see where a building could stand — green or red, with the reason (water, rock, too steep, trees in the way). Tab changes the size, R turns it. Nothing is built yet.
+- **Performance check:** F3 shows the fps; F9 runs a 40-second benchmark with a full test village and saves the results — please send them.
+- **Test keys** to see everything quickly: F5 next season, F6 next weather, F7 +6 hours. The camera now follows the hills.
+
 ## Alpha 2.0.0
 - **The Godot version begins (milestone M0, foundations).** A Windows game built with Godot 4.7: download the zip, unzip, run `UbbesSaga.exe`. Nothing to install.
 - **An empty 3D land to try the controls:** flat ground with the 2 m build grid, cold sky, low sun with soft shadows, a hearth and a villager-sized figure for scale.

@@ -1,14 +1,17 @@
 {
-  "_about": "Time and calendar. A day is 45 s at 1x; a year is 45 days (Spring, Summer, Autumn 10 days each, Winter 15). The simulation steps one game hour at a time.",
-  "seconds_per_day_at_1x": 45,
-  "hours_per_day": 24,
-  "start_hour": 8,
-  "start_speed": 1,
-  "speeds": [0, 1, 2, 3],
-  "seasons": [
-    { "name": "Spring", "days": 10 },
-    { "name": "Summer", "days": 10 },
-    { "name": "Autumn", "days": 10 },
-    { "name": "Winter", "days": 15 }
-  ]
+	"seconds_per_day_at_1x": 45,
+	"hours_per_day": 24,
+	"start_hour": 8,
+	"start_speed": 1,
+	"speeds": [0, 1, 2, 3],
+	"seasons": [
+		{"name": "Spring", "days": 10},
+		{"name": "Summer", "days": 10},
+		{"name": "Autumn", "days": 10},
+		{"name": "Winter", "days": 15}
+	],
+	"light_cycle_days": 3,
+	"light_cycle_offset_hours": -2,
+	"daylight_share": {"Spring": 0.68, "Summer": 0.8, "Autumn": 0.6, "Winter": 0.45},
+	"sun_height_deg": {"Spring": 34, "Summer": 46, "Autumn": 28, "Winter": 14}
 }

@@ -6,14 +6,12 @@ Finished items are removed from this file; what each version changed is in `CHAN
 
 ## Phase 2 — Godot game (`game/`, current work)
 Plan and milestones: `docs/PHASE2.md`. Versions `Alpha 2.<milestone>.<round>`.
-- Done: round 0.1 / M0 foundations (Alpha 2.0.0).
-- Next: **M1 — 3D world and map** (pick 3–6 at the start of the round):
-  - [ ] Hand-made fixed map: mountains north, sea south, main river and right tributary, gentle hills, mist at the edges.
-  - [ ] Forest (spruces in MultiMesh), berry bushes, game; build grid with 4 rotations and flat-ground check.
-  - [ ] Seasons and light: light cycle every ~3 days, spring / summer / autumn / winter with snow, frozen rivers, golden leaves; snow, fog, blizzard.
-  - [ ] Building kit: Blender models (glTF) of the 9 GH 1 buildings, after the Great Hall roof tiles and the House overhang are fixed.
-  - [ ] Performance budget measured on José's PC (fps with a full village of trees, shadows and lights).
-- [ ] José plays Alpha 2.0.0: camera feel (speeds, zoom range, angle), clock and HUD.
+- Done: round 0.1 / M0 foundations (Alpha 2.0.0) · round 1.1 / M1 map, forest, seasons, weather, build grid, benchmark (Alpha 2.1.0).
+- Next: **M1 round 2**:
+  - [ ] Building kit: Blender models (glTF) of the 9 GH 1 buildings, after the Great Hall roof tiles and the House overhang are fixed (on José's PC, Blender open).
+  - [ ] Tune the look and the performance from José's play of Alpha 2.1.0 and his F9 benchmark (fps target 60 at 1080p on the GTX 1660 SUPER).
+- [ ] José plays Alpha 2.1.0 and says: map shape (where the village sits, river and coast placement, how far the mountains are), forest amount, colours of each season, night darkness, fog / snow / blizzard strength, camera feel (speeds, zoom range, angle), clock and HUD; sends the F9 benchmark lines.
+- [ ] Decide with José: should building on trees clear them automatically (today they block: "Trees in the way")?
 
 ## Browser beta (frozen at Beta 0.22) — done rounds
 - Polish 1 — the early game (Beta 0.7.0).

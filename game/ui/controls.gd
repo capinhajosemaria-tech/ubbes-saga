@@ -14,6 +14,14 @@ const BINDINGS := {
 	"speed_1": [KEY_1],
 	"speed_2": [KEY_2],
 	"speed_3": [KEY_3],
+	"build_test": [KEY_B],
+	"build_size": [KEY_TAB],
+	"build_rotate": [KEY_R],
+	"perf_overlay": [KEY_F3],
+	"test_next_season": [KEY_F5],
+	"test_next_weather": [KEY_F6],
+	"test_plus_hours": [KEY_F7],
+	"benchmark": [KEY_F9],
 }
 
 

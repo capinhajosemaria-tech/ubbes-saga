@@ -4,7 +4,18 @@ José adds feedback here while playing (or tells Claude, who adds it). At the st
 Format: `- [ ] what · why / where seen` — screenshots welcome in the conversation.
 Finished items are removed from this file; what each version changed is in `CHANGELOG.md`.
 
-## Done rounds
+## Phase 2 — Godot game (`game/`, current work)
+Plan and milestones: `docs/PHASE2.md`. Versions `Alpha 2.<milestone>.<round>`.
+- Done: round 0.1 / M0 foundations (Alpha 2.0.0).
+- Next: **M1 — 3D world and map** (pick 3–6 at the start of the round):
+  - [ ] Hand-made fixed map: mountains north, sea south, main river and right tributary, gentle hills, mist at the edges.
+  - [ ] Forest (spruces in MultiMesh), berry bushes, game; build grid with 4 rotations and flat-ground check.
+  - [ ] Seasons and light: light cycle every ~3 days, spring / summer / autumn / winter with snow, frozen rivers, golden leaves; snow, fog, blizzard.
+  - [ ] Building kit: Blender models (glTF) of the 9 GH 1 buildings, after the Great Hall roof tiles and the House overhang are fixed.
+  - [ ] Performance budget measured on José's PC (fps with a full village of trees, shadows and lights).
+- [ ] José plays Alpha 2.0.0: camera feel (speeds, zoom range, angle), clock and HUD.
+
+## Browser beta (frozen at Beta 0.22) — done rounds
 - Polish 1 — the early game (Beta 0.7.0).
 - Polish 2 — look and simplification (Beta 0.8.0).
 - Polish 3 — Town Hall 1, tutorial and clarity (Beta 0.9.0, fix 0.9.1).

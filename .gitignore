@@ -1,1 +1,5 @@
 source/dist/
+
+# Godot (Phase 2)
+game/.godot/
+build/

@@ -1,6 +1,13 @@
 # Changelog
 
-Versions are `Beta 0.MINOR.PATCH` until Town Hall 10 (`1.0.0`).
+Browser beta: `Beta 0.MINOR.PATCH` (frozen at 0.22). Godot game (Phase 2): `Alpha 2.<milestone>.<round>`, downloads on GitHub Releases.
+
+## Alpha 2.0.0
+- **The Godot version begins (milestone M0, foundations).** A Windows game built with Godot 4.7: download the zip, unzip, run `UbbesSaga.exe`. Nothing to install.
+- **An empty 3D land to try the controls:** flat ground with the 2 m build grid, cold sky, low sun with soft shadows, a hearth and a villager-sized figure for scale.
+- **Strategy camera:** WASD or arrows move, mouse wheel zooms, Q / E or the middle mouse button turn. Close up the view is low, far away it looks down on the land.
+- **Game clock:** date and time at the top right (a day lasts 45 s; Spring, Summer and Autumn 10 days, Winter 15), with Pause / 1× / 2× / 3× buttons, Space to pause and keys 1–3 for speed.
+- Under the hood: game rules separate from the 3D (tested automatically without a screen), every number in data files, and an automatic build that tests the game and publishes each version here.
 
 ## Beta 0.22.0
 - **Build as many as you like:** houses and every ordinary building (materials, food, farms, crafts, storage) have no count limit any more. From the 3rd copy each one costs 30% more than the one before (houses, granaries and warehouses always cost the same); the build tray shows the count and how much dearer the next copy is. Unique buildings (Town Hall, Jarl's House, Market, the tomb, Altar, Hof, Training Ground, Shipyard, Harbour, Trading House, Thrall Pen, Arsenal, Pyre, Tavern, Watchtower) and decor keep their limits. Collectors are held back by their own trees, bushes, water and ore: a lodge squeezed between others gets little.

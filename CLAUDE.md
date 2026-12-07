@@ -27,7 +27,7 @@ Read this first in every session. It is short on purpose: details live in the fi
 
 ## Working rules
 - **Rounds:** each round has a fixed list (3–6 items) taken from `BACKLOG.md`. New wishes during a round go to the backlog unless they block play.
-- **Versions:** `Beta 0.MINOR.PATCH` until Town Hall 10 = `1.0.0`. New content round → minor. Fix → patch.
+- **Versions:** browser beta `Beta 0.MINOR.PATCH` (frozen); Godot game `Alpha 2.<milestone>.<round>` (see Phase 2 below).
 - **Visual changes:** for big look changes, show 1–2 screenshots before rolling them out everywhere.
 - **Testing:** delegate builds, checks and bot runs to the **tester** agent; it returns a short summary. Do not paste long logs into the conversation. Look at screenshots yourself only when judging visuals.
 - **Saves:** if the map or the save format changes, bump the save keys in `30_saves_title.js` and tell the player old saves will not load.
@@ -64,3 +64,12 @@ Playwright and Chromium are preinstalled in Claude's cloud sessions; nothing to 
 ## Publishing
 After `release.sh`: commit with a clear message, push to `main`. GitHub Pages updates in 1–2 minutes at
 https://capinhajosemaria-tech.github.io/ubbes-saga/ . Also republish the preview artifact if one exists in the session.
+
+## Phase 2 — the Godot game in `game/` (current work)
+Everything above about `source/`, `tools/check.py`, bots and GitHub Pages is the **browser beta (frozen at 0.22)**. New work is the Godot 4.7 game for Windows. Design: `docs/PHASE2.md`; how the Godot game works now: `docs/SPEC-PHASE2.md`.
+- **Layout:** `game/sim/` rules only (pure code, no nodes, testable headless; fixed 1-game-hour step; every change goes through `Simulation.apply(command)`; saves = `to_dict()` JSON with a version) · `game/data/*.json` every number (never in code) · `game/world/` 3D (reads the sim) · `game/ui/` interface (reads the sim, emits commands) · `game/battle/` tactical combat (M4) · `game/tests/test_*.gd` headless tests (each `test_*` method of a `TestCase`).
+- **Check:** `sh tools/check_godot.sh` (import + script errors + tests → PASS/FAIL, ends ALL PASS / SOME CHECKS FAILED); via the tester agent. Godot for the cloud session: download `Godot_v4.7.2-stable_linux.x86_64.zip` from the godotengine GitHub releases into `/home/claude/godot-dl/` (the script finds it there).
+- **Versions:** `Alpha 2.<milestone>.<round>` in `config/version` of `game/project.godot` (e.g. `Alpha 2.0.0` = end of M0). Git tag `v2.M.R` must match.
+- **Release:** skill `ubbe-release` (Phase 2 part). Pushing to `main` runs `.github/workflows/godot.yml` (tests + Windows export, zip kept as a workflow artifact); pushing the tag publishes a GitHub Release with `UbbesSaga-<version>.zip`. José always downloads from https://github.com/capinhajosemaria-tech/ubbes-saga/releases/latest .
+- **Visuals:** the cloud renders only with Compatibility/no GPU; judge light, colour and fps from José's PC (Forward+).
+- **Godot notes:** front faces are clockwise; keep `class_name` scripts typed; `.godot/` and `build/` are git-ignored.

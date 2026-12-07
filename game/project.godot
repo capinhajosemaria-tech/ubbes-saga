@@ -1,0 +1,27 @@
+; Ubbe's Saga — Phase 2 (Godot 4.7). Rules live in sim/, numbers in data/.
+
+config_version=5
+
+[application]
+
+config/name="Ubbe's Saga"
+config/version="Alpha 2.0.0"
+config/description="A Viking village builder: Ubbe's line, Kaldstrand, hard winters."
+run/main_scene="res://main.tscn"
+config/features=PackedStringArray("4.7", "Forward Plus")
+config/icon="res://icon.svg"
+
+[display]
+
+window/size/viewport_width=1920
+window/size/viewport_height=1080
+window/size/window_width_override=1600
+window/size/window_height_override=900
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+
+[rendering]
+
+lights_and_shadows/directional_shadow/size=8192
+lights_and_shadows/directional_shadow/soft_shadow_filter_quality=4
+anti_aliasing/quality/msaa_3d=2

@@ -9,8 +9,8 @@ description: Release a new version of Ubbe's Saga: check, set the version, build
 2. **Check.** Ask the `tester` agent to run `sh tools/check_godot.sh`. Do not release on a FAIL.
 3. **Saves.** If the save format changed, bump `Simulation.SAVE_VERSION` and tell José old saves will not load.
 4. **Docs.** `CHANGELOG.md`: a `## Alpha 2.M.R` section at the top (3–8 short bullets, plain English — it becomes the Release notes). `BACKLOG.md`: tick/remove what was done. `docs/SPEC-PHASE2.md`: update what changed. `docs/PHASE2.md`: status line.
-5. **Commit and push** to `main` (message starts with the version; attribution lines as the session asks). The `Godot (Phase 2)` workflow tests and exports.
-6. **Tag** `v2.M.R` on that commit and push the tag: the workflow publishes the GitHub Release with `UbbesSaga-2.M.R.zip`. If the tag push is refused, tell José how to create the Release from the GitHub page (Releases → Draft a new release → tag `v2.M.R` → Publish).
+5. **Commit and push** to `main` (message starts with the version; attribution lines as the session asks). The `Godot (Phase 2)` workflow tests, exports and — because `config/version` is new — creates the tag `v2.M.R` and the GitHub Release with `UbbesSaga-2.M.R.zip`. Do not push tags (the session's git proxy refuses them).
+6. **Confirm** the run passed and the Release exists (public API, no login needed): `curl -s https://api.github.com/repos/capinhajosemaria-tech/ubbes-saga/actions/runs?per_page=3` and `curl -s https://api.github.com/repos/capinhajosemaria-tech/ubbes-saga/releases/latest`. If the run failed, read its job steps (`.../actions/runs/<id>/jobs`), fix and push again.
 7. **Tell José (in Portuguese):** what changed, what to try first, the link https://github.com/capinhajosemaria-tech/ubbes-saga/releases/latest (download the zip, unzip, run `UbbesSaga.exe`; Windows SmartScreen may warn the first time: "More info → Run anyway"), and anything that won't carry over.
 
 ## Browser beta (frozen at Beta 0.22) — only if José asks for a beta fix

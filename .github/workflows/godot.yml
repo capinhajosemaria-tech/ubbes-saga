@@ -1,13 +1,13 @@
-# Phase 2 (Godot): test, export the Windows .exe and, on a version tag, publish a GitHub Release.
-# A push to main that touches game/ → tests + export; the zip is kept as a workflow artifact.
-# A tag v2.M.R (matching config/version "Alpha 2.M.R" in game/project.godot) → also a Release.
+# Phase 2 (Godot): test, export the Windows .exe and publish a GitHub Release for each new version.
+# Every push to main that touches game/ → tests + export; the zip is kept as a workflow artifact.
+# If config/version in game/project.godot ("Alpha 2.M.R") has no Release yet, the workflow
+# creates the tag v2.M.R and the GitHub Release itself (no tag push needed).
 name: Godot (Phase 2)
 
 on:
   push:
     branches: [main]
     paths: ['game/**', 'tools/check_godot.sh', '.github/workflows/godot.yml']
-    tags: ['v2.*']
   pull_request:
     paths: ['game/**']
   workflow_dispatch:
@@ -57,9 +57,6 @@ jobs:
           num=${name#Alpha }
           echo "name=$name" >> "$GITHUB_OUTPUT"
           echo "num=$num" >> "$GITHUB_OUTPUT"
-          if [ "${GITHUB_REF_TYPE}" = "tag" ] && [ "${GITHUB_REF_NAME}" != "v$num" ]; then
-            echo "::error::Tag ${GITHUB_REF_NAME} does not match config/version \"$name\""; exit 1
-          fi
 
       - name: Export Windows
         run: |
@@ -75,13 +72,15 @@ jobs:
           path: build/UbbesSaga-*.zip
           retention-days: 14
 
-      - name: Publish GitHub Release (tags only)
-        if: github.ref_type == 'tag'
+      - name: Publish GitHub Release (new version on main only)
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          tag="v${{ steps.v.outputs.num }}"
+          if gh release view "$tag" >/dev/null 2>&1; then echo "Release $tag already exists"; exit 0; fi
           name="${{ steps.v.outputs.name }}"
           awk -v h="## $name" '$0==h{f=1;next} /^## /{if(f)exit} f' CHANGELOG.md > notes.md
           [ -s notes.md ] || echo "Ubbe's Saga $name" > notes.md
           printf '\n**Download:** `UbbesSaga-%s.zip` below → unzip → run `UbbesSaga.exe` (Windows 10/11, nothing to install).\n' "${{ steps.v.outputs.num }}" >> notes.md
-          gh release create "$GITHUB_REF_NAME" build/UbbesSaga-*.zip --title "Ubbe's Saga $name" --notes-file notes.md --latest
+          gh release create "$tag" build/UbbesSaga-*.zip --target "$GITHUB_SHA" --title "Ubbe's Saga $name" --notes-file notes.md --latest

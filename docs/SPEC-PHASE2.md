@@ -4,7 +4,7 @@ How the Godot game works **now**. The design target is the base game document (s
 
 ## Platform and build
 - Godot 4.7.2, GDScript, Forward+ renderer. Windows PC, 1920×1080 base resolution (window opens at 1600×900, UI scales with `canvas_items`).
-- Project in `game/`. Released as `UbbesSaga.exe` (pck embedded) in `UbbesSaga-<version>.zip` on GitHub Releases, built by `.github/workflows/godot.yml`.
+- Project in `game/`. Released as `UbbesSaga.exe` (pck embedded) in `UbbesSaga-<version>.zip` on GitHub Releases, built by `.github/workflows/godot.yml` (a new `config/version` on `main` → tag + Release).
 
 ## Architecture
 | Folder | Role |

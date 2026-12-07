@@ -16,5 +16,7 @@ Order of authority: base document > PHASE2-SIMPLIFY.md > PHASE2-QA.md > PHASE2-D
 Tactical combat · resource management with hard winters · dynamic trade. Core loop: warm seasons → produce and go to sea (raid / trade) → what comes back pays for winter and the Great Hall.
 
 ## Status
-- Design settled; art being modelled in Blender (Blender MCP). Next: José's remaining decisions in section 8 of the plan, then round 0.1 (M0: Godot project in `game/`, GitHub Actions tests + Windows export + Releases).
+- Design settled; art being modelled in Blender (Blender MCP).
+- **Section 8 of the plan decided (2026-12-07, José left it to Claude):** order M0 → M8 · Godot project in `game/` in this repo · versions `Alpha 2.<milestone>.<round>` (Beta 0.x stays for the browser game) · GitHub Actions + GitHub Releases (repo is public, so Actions are free) · one headless simulation of the numbers in M2 · models made in Blender → glTF · simple figures in M3, then a free CC0 character pack · José composes the music as stems. Network access is José's setting to turn on; until then generated textures.
+- **Next: round 0.1 (M0)** — Godot project in `game/`, GitHub Actions running tests and exporting the Windows `.exe`, Releases, Godot section in `CLAUDE.md`, tester agent and `ubbe-release` adapted for Godot, empty scene with flat ground, RTS camera and game clock.
 - `SPEC.md`, `docs/NUMBERS.md` and `docs/DESIGN.md` describe the **browser beta**, not Phase 2. A new `SPEC.md` section for Phase 2 comes with M0.
